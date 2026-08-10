@@ -1,6 +1,6 @@
 # GlassBox AI — Security Pipeline
 
-A real-time security video analysis pipeline that detects, verifies, and redacts safety incidents using computer vision and local LLM reasoning (Gemma).
+A real-time security video analysis pipeline that detects, verifies, and redacts safety incidents using computer vision and local LLM reasoning (Gemma). Built to fix the problem of current public security and surveillance system being blackboxes.
 
 ---
 
