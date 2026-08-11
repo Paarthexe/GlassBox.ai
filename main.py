@@ -17,13 +17,14 @@ from reasoning.layer_two import process_layer_two
 from buffer.rolling_buffer import initialize_buffer, add_frame
 from buffer.clip_extractor import extract_incident_clip
 from privacy.deidentifier import process_deidentification
-from output.incident_writer import save_incident
+
 from timing.latency_tracker import record_trigger, get_latency_stats
 from backend_state import update_state
 
 
 config = get_config()
 consecutive_fights = 0
+_fights_lock = threading.Lock()
 
 
 def _async_inference_task(summary, current_time_sec, current_dt):
@@ -37,12 +38,12 @@ def _async_inference_task(summary, current_time_sec, current_dt):
     l1_result = process_layer_one(summary, site_id="default_site")
     
     from reasoning.schemas import IncidentType
-    if l1_result.escalate and (l1_result.incident_type == IncidentType.ALTERCATION or getattr(l1_result.incident_type, "value", l1_result.incident_type) == "altercation"):
-        consecutive_fights += 1
-    else:
-        consecutive_fights = 0
-        
-    local_fight_count = consecutive_fights
+    with _fights_lock:
+        if l1_result.escalate and (l1_result.incident_type == IncidentType.ALTERCATION or getattr(l1_result.incident_type, "value", l1_result.incident_type) == "altercation"):
+            consecutive_fights += 1
+        else:
+            consecutive_fights = 0
+        local_fight_count = consecutive_fights
 
     update_state(reasoning_log=f"Layer 1 Triage: {l1_result.justification} (Count: {local_fight_count})")
     print(f"[Layer 1] Escalate: {l1_result.escalate}, Type: {l1_result.incident_type.value}, Conf: {l1_result.confidence:.2f}")
@@ -90,9 +91,9 @@ def _async_inference_task(summary, current_time_sec, current_dt):
                 
                 # Blur clip in background
                 print("[Privacy] De-identifying clip (post-bypass)...")
-                flagged_ids = {t.track_id for t in summary.tracks}
+                flagged_bboxes = [t.bbox_history[-1] for t in summary.tracks if t.bbox_history]
                 try:
-                    deid_clip_path = process_deidentification(raw_clip_path, flagged_ids)
+                    deid_clip_path = process_deidentification(raw_clip_path, flagged_bboxes)
                     with get_session() as session:
                         inc = session.query(Incident).filter(Incident.id == temp_incident_id).first()
                         if inc:
@@ -103,9 +104,9 @@ def _async_inference_task(summary, current_time_sec, current_dt):
                     
             else:
                 print("[Privacy] De-identifying clip...")
-                flagged_ids = {t.track_id for t in summary.tracks}
+                flagged_bboxes = [t.bbox_history[-1] for t in summary.tracks if t.bbox_history]
                 try:
-                    deid_clip_path = process_deidentification(raw_clip_path, flagged_ids)
+                    deid_clip_path = process_deidentification(raw_clip_path, flagged_bboxes)
                 except Exception as e:
                     print(f"Failed to de-identify clip: {e}")
                     deid_clip_path = raw_clip_path

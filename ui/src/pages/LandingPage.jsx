@@ -7,26 +7,24 @@ export default function LandingPage() {
       <section className="hero" id="hero-section">
         <span className="hero-badge">
           <span className="dot" />
-          Powered by Gemma&nbsp;4
+          Open Source
         </span>
 
         <h1>
-          <span className="gradient-text">AI-Powered</span>{' '}
-          Security Intelligence
+          <span className="gradient-text">Automated</span> Security Monitoring
         </h1>
 
         <p className="hero-subtitle">
-          Real-time multimodal incident triaging with dual-layer reasoning,
-          automated privacy de-identification, and severity-graded briefings
-          — all running locally on your hardware.
+          Upload footage, get structured incident reports. Dual-layer verification
+          reduces false positives while keeping recall high. Everything runs locally.
         </p>
 
         <div className="hero-actions">
           <Link to="/demo" className="btn btn-primary" id="hero-try-demo">
-            Try Demo
+            Run Demo
           </Link>
           <Link to="/feed" className="btn btn-secondary" id="hero-view-feed">
-            View Incident Feed
+            View Incidents
           </Link>
         </div>
       </section>
@@ -34,37 +32,39 @@ export default function LandingPage() {
       {/* ── How It Works ─────────────────────────── */}
       <section className="section" id="how-it-works">
         <div className="section-header">
-          <span className="section-label">How It Works</span>
-          <h2 className="section-title">Three Steps to Safer Spaces</h2>
+          <span className="section-label">Pipeline</span>
+          <h2 className="section-title">How It Works</h2>
           <p className="section-desc">
-            Upload any security footage and let the pipeline handle everything from detection to actionable briefings.
+            Drop a video file. The pipeline handles detection, reasoning, privacy, and reporting.
           </p>
         </div>
 
         <div className="steps-grid">
           <div className="step-card">
             <div className="step-number">1</div>
-            <h3>Upload Footage</h3>
+            <h3>Ingest</h3>
             <p>
-              Drop any MP4 video file. The pipeline begins streaming frames
-              through YOLOv8 object detection and ByteTrack in real time.
+              Frames are streamed through YOLOv8 object detection and ByteTrack
+              multi-object tracking at 5 FPS. Fast-moving people get pose estimation
+              via MediaPipe.
             </p>
           </div>
           <div className="step-card">
             <div className="step-number">2</div>
-            <h3>AI Analyzes</h3>
+            <h3>Reason</h3>
             <p>
-              Dual-layer Gemma reasoning evaluates rolling 3-second windows.
-              Layer 1 triages with high recall; Layer 2 verifies with high
-              precision using the video clip.
+              Rolling 3-second windows are summarized and sent to a dual-layer
+              Gemma pipeline. Layer 1 triages with high recall. Layer 2 verifies
+              using the de-identified clip.
             </p>
           </div>
           <div className="step-card">
             <div className="step-number">3</div>
-            <h3>Get Briefings</h3>
+            <h3>Report</h3>
             <p>
-              Confirmed incidents are stored with severity grades, privacy-blurred
-              clips, and natural-language briefings ready for security operators.
+              Confirmed incidents get severity grades (monitor / notify / dispatch),
+              privacy-blurred clips, and plain-language briefings. False alarms are
+              discarded automatically.
             </p>
           </div>
         </div>
@@ -74,76 +74,67 @@ export default function LandingPage() {
       <section className="section" id="features-section">
         <div className="section-header">
           <span className="section-label">Capabilities</span>
-          <h2 className="section-title">Built for Real-World Security</h2>
+          <h2 className="section-title">What It Detects</h2>
           <p className="section-desc">
-            Every component designed for accuracy, speed, and privacy compliance.
+            Built around heuristic short-circuits and LLM fallback for coverage.
           </p>
         </div>
 
         <div className="features-grid">
           <div className="feature-card">
-            <div className="feature-icon detect">RT</div>
-            <h3>Real-Time Detection</h3>
+            <div className="feature-icon detect">⚡</div>
+            <h3>Object Detection & Tracking</h3>
             <p>
-              YOLOv8 nano detection at 5 FPS with ByteTrack multi-object tracking
-              and velocity-gated MediaPipe pose estimation for fast-moving individuals.
+              YOLOv8 nano + ByteTrack with custom re-identification for lost tracks.
+              Velocity-gated MediaPipe pose estimation on fast-moving individuals only.
             </p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon reason">AI</div>
-            <h3>Dual-Layer AI Reasoning</h3>
+            <div className="feature-icon reason">◇</div>
+            <h3>Dual-Layer Verification</h3>
             <p>
-              Layer 1 uses structured context for high-recall triage. Layer 2
-              ingests the actual de-identified video clip for multimodal
-              high-precision confirmation via Gemma 4.
+              Layer 1 uses heuristic short-circuits (proximity, pose, displacement)
+              for sub-second triage. Layer 2 runs Gemma for confirmation using
+              structured context and the video clip.
             </p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon privacy">PV</div>
-            <h3>Privacy-First Design</h3>
+            <div className="feature-icon privacy">⊘</div>
+            <h3>Privacy De-identification</h3>
             <p>
-              Automated IoU-based de-identification aggressively blurs uninvolved
-              bystanders before any clip reaches Layer 2 or the operator dashboard.
+              IoU-based blurring of uninvolved bystanders before any clip reaches
+              Layer 2 or the operator dashboard. Raw clips are deleted by default.
             </p>
           </div>
           <div className="feature-card">
-            <div className="feature-icon alert">AL</div>
-            <h3>Instant Severity Alerts</h3>
+            <div className="feature-icon alert">△</div>
+            <h3>Severity-Graded Alerts</h3>
             <p>
-              Incidents are graded into monitor, notify, and dispatch severity
-              levels with natural-language briefings and automated operator
-              notifications.
+              Three tiers — monitor, notify, dispatch — with natural-language
+              briefings. Sustained altercations bypass Layer 2 for immediate
+              critical escalation.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ── Stats ────────────────────────────────── */}
-      <div className="stats-bar" id="stats-section">
-        <div className="stat-item">
-          <div className="stat-value">&lt; 8s</div>
-          <div className="stat-label">End-to-End Latency</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-value">2-Layer</div>
-          <div className="stat-label">Verification Pipeline</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-value">On-Device</div>
-          <div className="stat-label">Local Processing</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-value">24/7</div>
-          <div className="stat-label">Continuous Monitoring</div>
-        </div>
+      {/* ── Tech Stack ───────────────────────────── */}
+      <div className="tech-bar" id="tech-section">
+        <span className="tech-item">YOLOv8</span>
+        <span className="tech-item">ByteTrack</span>
+        <span className="tech-item">MediaPipe</span>
+        <span className="tech-item">Gemma</span>
+        <span className="tech-item">FastAPI</span>
+        <span className="tech-item">SQLite</span>
       </div>
 
       {/* ── Footer ───────────────────────────────── */}
       <footer className="footer" id="footer">
         <p>
-          Built with <a href="https://ai.google.dev/gemma" target="_blank" rel="noopener noreferrer">Gemma</a>,
-          YOLOv8, MediaPipe &amp; FastAPI.
-          &nbsp;·&nbsp; GlassBox.AI © {new Date().getFullYear()}
+          Built with{' '}
+          <a href="https://ai.google.dev/gemma" target="_blank" rel="noopener noreferrer">Gemma</a>,
+          YOLOv8, MediaPipe & FastAPI.
+          &nbsp;·&nbsp; GlassBox © {new Date().getFullYear()}
         </p>
       </footer>
     </>

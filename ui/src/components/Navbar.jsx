@@ -1,9 +1,8 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { useState } from 'react';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -11,7 +10,7 @@ export default function Navbar() {
     <nav className="navbar" id="main-nav">
       <NavLink to="/" className="navbar-logo" onClick={closeMenu}>
         <span className="logo-icon">G</span>
-        GlassBox.AI
+        GlassBox
       </NavLink>
 
       <button
@@ -34,7 +33,7 @@ export default function Navbar() {
             onClick={closeMenu}
             id="nav-home"
           >
-            Home
+            Overview
           </NavLink>
         </li>
         <li>
@@ -54,7 +53,7 @@ export default function Navbar() {
             onClick={closeMenu}
             id="nav-feed"
           >
-            Incident Feed
+            Incidents
           </NavLink>
         </li>
         <li>
@@ -64,7 +63,7 @@ export default function Navbar() {
             onClick={closeMenu}
             id="nav-cta"
           >
-            Try Demo
+            Run Demo
           </NavLink>
         </li>
       </ul>

@@ -56,12 +56,12 @@ export default function FeedPage() {
       <div className="feed-header">
         <div className="feed-header-left">
           <h1>
-            Incident Feed
+            Incidents
             {incidents.length > 0 && (
               <span className="feed-count">{incidents.length}</span>
             )}
           </h1>
-          <p>Review, verify, and dismiss AI-flagged security incidents.</p>
+          <p>Review and dismiss flagged security incidents.</p>
         </div>
 
         <div className="filter-group" id="severity-filters">
@@ -111,7 +111,7 @@ export default function FeedPage() {
               style={{ alignSelf: 'flex-start', marginTop: 'auto' }}
               id={`dismiss-${inc.id}`}
             >
-              Dismiss False Alarm
+              Dismiss
             </button>
           </div>
         ))}
@@ -121,13 +121,13 @@ export default function FeedPage() {
             <div className="empty-icon"></div>
             <h3>
               {filter === 'all'
-                ? 'No Incidents Recorded'
+                ? 'No Incidents'
                 : `No ${filter} incidents`}
             </h3>
             <p>
               {incidents.length === 0
-                ? <>Run a demo to start detecting incidents. <Link to="/demo" style={{ color: 'var(--accent)' }}>Try Demo</Link></>
-                : 'Try a different severity filter.'}
+                ? <>Run a demo to start detecting incidents. <Link to="/demo" style={{ color: 'var(--accent)' }}>Go to Demo</Link></>
+                : 'Try a different filter.'}
             </p>
           </div>
         )}

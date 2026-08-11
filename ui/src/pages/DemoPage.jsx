@@ -117,16 +117,16 @@ export default function DemoPage() {
       {activeAlert && (
         <div className="modal-overlay">
           <div className="modal-content">
-            <h2>CRITICAL INCIDENT</h2>
-            <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
+            <h2>Incident Detected</h2>
+            <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
               <span className={`badge ${activeAlert.severity}`}>{activeAlert.severity}</span>
             </div>
             {activeAlert.clip_url && (
-              <div className="video-container" style={{ marginBottom: '1.25rem' }}>
+              <div className="video-container" style={{ marginBottom: '1rem' }}>
                 <video autoPlay loop muted controls src={`${API_BASE.replace('/api', '')}${activeAlert.clip_url}`} />
               </div>
             )}
-            <div className="briefing" style={{ marginBottom: '1.5rem' }}>
+            <div className="briefing" style={{ marginBottom: '1.25rem' }}>
               {activeAlert.briefing}
             </div>
             <button
@@ -135,7 +135,7 @@ export default function DemoPage() {
               style={{ width: '100%' }}
               id="acknowledge-alert"
             >
-              Acknowledge Alert
+              Acknowledge
             </button>
           </div>
         </div>
@@ -143,8 +143,8 @@ export default function DemoPage() {
 
       {/* Page Header */}
       <div className="demo-header">
-        <h1>Run a Demo</h1>
-        <p>Upload security footage and watch the AI pipeline process it in real time.</p>
+        <h1>Demo</h1>
+        <p>Upload footage and watch the pipeline process it in real time.</p>
       </div>
 
       {isProcessing ? (
@@ -156,11 +156,11 @@ export default function DemoPage() {
               <div className="panel-header">
                 <h2>
                   <span className={`status-dot ${status?.is_running ? 'live' : 'done'}`} />
-                  {status?.is_running ? 'Live Feed' : 'Processing Complete'}
+                  {status?.is_running ? 'Live Feed' : 'Complete'}
                 </h2>
                 {!status?.is_running && (
                   <button className="btn btn-sm btn-secondary" onClick={resetDashboard} id="upload-new">
-                    Upload New Video
+                    New Video
                   </button>
                 )}
               </div>
@@ -170,23 +170,23 @@ export default function DemoPage() {
                   src={`${API_BASE}/stream_frame?t=${frameTick}`}
                   className="live-frame"
                   alt="Live Feed"
-                  style={{ marginTop: '1rem' }}
+                  style={{ marginTop: '0.75rem' }}
                   onError={(e) => { e.target.style.display = 'none'; }}
                   onLoad={(e) => { e.target.style.display = 'block'; }}
                 />
                 {status?.last_latency_avg > 0 && (
                   <div className="latency-chip">
                     <span className="dot" />
-                    LLM Latency: {status.last_latency_avg.toFixed(2)}s
+                    Avg Latency: {status.last_latency_avg.toFixed(2)}s
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Reasoning Logs Panel */}
+            {/* Pipeline Logs Panel */}
             <div className="panel">
               <div className="panel-header">
-                <h2>AI Reasoning</h2>
+                <h2>Pipeline Log</h2>
               </div>
               <div className="panel-body">
                 <div className="logs-container">
@@ -197,7 +197,7 @@ export default function DemoPage() {
                     <div className="log-entry" style={{ color: 'var(--text-muted)' }}>
                       {status?.is_running
                         ? 'Waiting for first summary window…'
-                        : 'No reasoning logs generated.'}
+                        : 'No logs generated.'}
                     </div>
                   )}
                 </div>
@@ -217,7 +217,7 @@ export default function DemoPage() {
         >
           <div className="upload-zone-inner">
             <div className="upload-icon-wrapper"></div>
-            <h2>{isUploading ? 'Uploading…' : 'Upload Security Footage'}</h2>
+            <h2>{isUploading ? 'Uploading…' : 'Upload Footage'}</h2>
             <p className="upload-hint">Drag & drop or click to select a video file</p>
             <div className="upload-formats">
               <span className="format-tag">MP4</span>

@@ -1,3 +1,5 @@
+from contextlib import contextmanager
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 from .models import Base
@@ -13,5 +15,10 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
 
 
-def get_session() -> Session:
-    return SessionLocal()
+@contextmanager
+def get_session():
+    session = SessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()

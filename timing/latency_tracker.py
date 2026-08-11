@@ -57,6 +57,9 @@ def record_briefing_written(tracking_id: float, write_time: float) -> None:
         session.add(db_rec)
         session.commit()
 
+    # Clean up in-memory record after persisting
+    del _in_memory_records[tracking_id]
+
 
 def get_latency_stats() -> Tuple[float, float]:
     with get_session() as session:

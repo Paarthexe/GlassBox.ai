@@ -1,10 +1,9 @@
 import os
 import cv2
 import tempfile
-from typing import Set
+from typing import List
 from moviepy import VideoFileClip
 from detection.detector import detect_objects
-from detection.tracker import _active_tracks
 from config import get_config
 
 
@@ -27,11 +26,7 @@ def intersection_over_union(boxA, boxB):
     return interArea / float(boxAArea + boxBArea - interArea)
 
 
-def process_deidentification(clip_path: str, flagged_track_ids: Set[int]) -> str:
-    flagged_bboxes = []
-    for t_id in flagged_track_ids:
-        if t_id in _active_tracks:
-            flagged_bboxes.append(_active_tracks[t_id].bbox_history[-1])
+def process_deidentification(clip_path: str, flagged_bboxes: List[List[float]]) -> str:
 
     clip = VideoFileClip(clip_path)
 

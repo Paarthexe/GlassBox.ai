@@ -1,7 +1,5 @@
 import time
 import json
-import base64
-import cv2
 import ollama
 from typing import Type, TypeVar, Optional, Any
 from config import get_config
@@ -39,29 +37,6 @@ def load_inference_engine() -> None:
         ollama.pull(config.gemma_model_name)
     except Exception as e:
         print(f"Error pulling ollama model: {e}")
-
-
-def _extract_frames_b64(video_path: str, num_frames: int = 2) -> list[str]:
-    cap = cv2.VideoCapture(video_path)
-    frames_b64 = []
-    if not cap.isOpened():
-        return frames_b64
-        
-    total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-    if total_frames > 0:
-        step = max(1, total_frames // num_frames)
-        for i in range(num_frames):
-            cap.set(cv2.CAP_PROP_POS_FRAMES, i * step)
-            ret, frame = cap.read()
-            if ret:
-                # Resize to limit base64 payload size
-                frame = cv2.resize(frame, (640, 360))
-                _, buffer = cv2.imencode('.jpg', frame, [int(cv2.IMWRITE_JPEG_QUALITY), 80])
-                b64_str = base64.b64encode(buffer).decode('utf-8')
-                frames_b64.append(b64_str)
-                
-    cap.release()
-    return frames_b64
 
 
 def execute_inference(

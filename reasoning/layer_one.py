@@ -1,10 +1,7 @@
 from summary.window_builder import WindowSummary
-from reasoning.schemas import LayerOneOutput
+from reasoning.schemas import LayerOneOutput, IncidentType
 from reasoning.model_loader import execute_inference, LAYER_ONE_SYSTEM_PROMPT
 from feedback.exclusion_store import check_exclusion
-
-
-from reasoning.schemas import LayerOneOutput, IncidentType
 
 def process_layer_one(window_summary: WindowSummary, site_id: str) -> LayerOneOutput:
     if not window_summary.tracks and not (window_summary.anomaly and window_summary.anomaly.is_anomaly):
